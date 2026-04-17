@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Untuk Kamu ❤️</title>
+
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+  margin: 0;
+  padding: 0;
+
+  background: linear-gradient(-45deg, #ff9a9e, #fad0c4, #ffdde1);
+  background-size: 400% 400%;
+  animation: bg 10s ease infinite;
+  color: red;
+}
+
+@keyframes bg {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.container {
+  margin-top: 100px;
+  padding: 20px;
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+
+@keyframes fadeIn {
+  to {opacity: 1;}
+}
+
+h1 {
+  font-size: 32px;
+}
+
+p {
+  font-size: 20px;
+  white-space: pre-line;
+  min-height: 120px;
+}
+
+button {
+  margin-top: 30px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  background: white;
+  color: hotpink;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* LOVE */
+.love {
+  position: fixed;
+  top: -10px;
+  font-size: 20px;
+  animation: jatuh linear infinite;
+  color: red;
+  pointer-events: none;
+}
+
+@keyframes jatuh {
+  to {
+    transform: translateY(100vh);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="lagu.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>💖 Untuk Kamu, Tri Handayani 💖</h1>
+
+<p id="text"></p>
+
+<h2 id="ending" style="opacity:0;">I LOVE YOU ❤️</h2>
+
+<button onclick="window.location.href='index.html'">
+  balik lagi 💖
+</button>
+
+</div>
+
+<script>
+
+// TEXT UTAMA
+const message =
+`Sayangg...
+
+makasih banyak udah mau bertahan sama mas dalam 1 bulan ini, udah nemenin mamas, nerima kekurangan mamas,
+udah mau jadi rumah mamas,you're thet one person i would think about as i open my eyes atau 
+kalo mau bicara sesuatu bilang sama mamas kasih tau mamas cerita kan ke mamas
+apa yg bikin dede kesal bikin dede marah dan untuk sesuatu yg ingin di bahas bilang aja Jangan pergi ya...
+tetap bertahan sama mamas ya maaf mungkin mas sedikit maksa dede tapi mamas tulus sayang sama dede,
+mas harap hubungan kita berdua langgeng/bertahan terus sampai waktu nya tiba... 
+berantem itu hal biasa dalam hubungan tapi mas mohon jangan pernah ada orang baru di antara hubungan kita ya
+mas mohon sama dede kalo dede udah capek sama mas ngomong langsung sama mas bicara baik baik sama mas
+kita kasih solusi yg terbaik buat hubungan kita oh iya makasih banyak udah jadi rumah mas dalam 1 bulan ini
+mungkin bagi dede ini 1 bulan yg biasa tapi bagi mamas adalah hal terindah di hidup mas,
+mas belum pernah merasakan ini sebelum nya dan ini hal pertama mas bisa perjuangin wanita seperti dede,
+mas mohon jangan pernah bosan sama hubungan ini ya sayang
+
+mas mungkin bukan yang sempurna,
+tapi mas selalu berusaha jadi yang terbaik buat dede yaya ❤️
+
+Terima kasih sudah hadir di hidup mamas 💕
+
+mas gak janji hidup kita selalu mudah,
+tapi mas janji akan selalu ada buat kamu cantik 💖
+
+Hari ini, besok, dan selamanya...`;
+
+let i = 0;
+
+function ketik() {
+  if (i < message.length) {
+    document.getElementById("text").innerHTML += message.charAt(i);
+    i++;
+
+    let speed = 40;
+    if (message.charAt(i) === ".") speed = 300;
+
+    setTimeout(ketik, speed);
+
+  } else {
+
+    // munculin I LOVE YOU
+    setTimeout(() => {
+      document.getElementById("ending").style.opacity = 1;
+    }, 800);
+
+    // 💥 POPUP ROMANTIS (timing pas)
+    setTimeout(() => {
+      alert("mas serius sama kamu sayang... ❤️");
+    }, 2000);
+
+  }
+}
+
+ketik();
+
+// LOVE JATUH
+function createLove() {
+  const love = document.createElement("div");
+  love.classList.add("love");
+  love.innerHTML = "❤️";
+
+  love.style.left = Math.random() * 100 + "vw";
+  love.style.fontSize = (Math.random() * 20 + 10) + "px";
+  love.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+  document.body.appendChild(love);
+
+  setTimeout(() => {
+    love.remove();
+  }, 6000);
+}
+
+setInterval(createLove, 300);
+
+</script>
+
+</body>
+</html>
